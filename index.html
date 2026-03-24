@@ -1,1 +1,353 @@
 
+<!DOCTYPE html>
+<html>
+<head>
+<title>Leorix MC Store</title>
+
+<link href="https://fonts.cdnfonts.com/css/minecraft-4" rel="stylesheet">
+
+<style>
+body {
+  margin: 0;
+  font-family: 'Segoe UI';
+  background: radial-gradient(circle at top, #020617, #000);
+  color: white;
+  overflow-x: hidden;
+}
+
+/* Neon background animation */
+body::before {
+  content: "";
+  position: fixed;
+  width: 200%;
+  height: 200%;
+  background: repeating-linear-gradient(
+    45deg,
+    rgba(168,85,247,0.05) 0px,
+    rgba(168,85,247,0.05) 2px,
+    transparent 2px,
+    transparent 40px
+  );
+  animation: move 40s linear infinite;
+  z-index: -1;
+}
+
+@keyframes move {
+  from {transform: translate(0,0);}
+  to {transform: translate(-200px,-200px);}
+}
+
+/* NAVBAR */
+.navbar {
+  text-align: center;
+  padding: 20px;
+}
+
+/* LOGO */
+.logo-container {
+  position: relative;
+  display: inline-block;
+}
+
+.banner {
+  width: 320px;
+  filter: drop-shadow(0 0 20px #a855f7);
+  transition: 0.3s;
+}
+
+.logo-container::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -75%;
+  width: 50%;
+  height: 100%;
+  background: linear-gradient(120deg, transparent, rgba(255,255,255,0.7), transparent);
+  transform: skewX(-25deg);
+  animation: shine 3s infinite;
+}
+
+@keyframes shine {
+  0% { left: -75%; }
+  100% { left: 125%; }
+}
+
+.logo-container:hover .banner {
+  transform: scale(1.07);
+  filter: drop-shadow(0 0 35px #ec4899);
+}
+
+/* TITLE */
+.title {
+  font-size: 42px;
+  font-family: 'Minecraft';
+  background: linear-gradient(90deg,#a855f7,#ec4899);
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+/* TABS */
+.tabs {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  margin-top: 15px;
+}
+
+.tab {
+  padding: 10px 20px;
+  background: rgba(30,41,59,0.6);
+  border-radius: 10px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.tab:hover {
+  background: #a855f7;
+  box-shadow: 0 0 20px #a855f7;
+}
+
+/* CART */
+.cart-icon {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  background: #a855f7;
+  padding: 12px;
+  border-radius: 12px;
+  cursor: pointer;
+  box-shadow: 0 0 15px #a855f7;
+}
+
+#cart-count {
+  background: black;
+  padding: 3px 6px;
+  border-radius: 50%;
+}
+
+.cart {
+  position: fixed;
+  right: -320px;
+  top: 0;
+  width: 320px;
+  height: 100%;
+  background: #020617;
+  padding: 20px;
+  transition: 0.4s;
+}
+
+.cart.active {
+  right: 0;
+}
+
+/* SECTIONS */
+.section {
+  display: none;
+  padding: 30px;
+  text-align: center;
+}
+
+.active {
+  display: block;
+}
+
+/* CARDS */
+.cards {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.card {
+  width: 220px;
+  padding: 20px;
+  border-radius: 15px;
+  background: rgba(30,41,59,0.6);
+  box-shadow: 0 0 20px rgba(168,85,247,0.4);
+  transition: 0.3s;
+}
+
+.card:hover {
+  transform: scale(1.1);
+  box-shadow: 0 0 40px #ec4899;
+}
+
+/* BUTTON */
+.btn {
+  margin-top: 10px;
+  padding: 10px;
+  border-radius: 8px;
+  border: none;
+  background: linear-gradient(90deg,#a855f7,#ec4899);
+  color: white;
+  cursor: pointer;
+}
+
+.btn:hover {
+  box-shadow: 0 0 20px #ec4899;
+}
+
+.price {
+  color: #f472b6;
+}
+
+/* ABOUT */
+.about {
+  margin: 40px auto;
+  max-width: 600px;
+  background: rgba(30,41,59,0.6);
+  padding: 25px;
+  border-radius: 12px;
+  box-shadow: 0 0 20px #a855f7;
+}
+
+.ip-box {
+  margin-top: 15px;
+  padding: 10px;
+  background: black;
+  border-radius: 8px;
+}
+
+.copy-btn {
+  margin-top: 10px;
+  padding: 8px 15px;
+  background: #a855f7;
+  border: none;
+  border-radius: 6px;
+  color: white;
+  cursor: pointer;
+}
+
+/* PARTICLES */
+.particle {
+  position: fixed;
+  width: 6px;
+  height: 6px;
+  background: #a855f7;
+  border-radius: 50%;
+  animation: fade 0.6s linear;
+}
+
+@keyframes fade {
+  to {opacity:0; transform: scale(2);}
+}
+</style>
+</head>
+
+<body>
+
+<div class="cart-icon" onclick="toggleCart()">🛒 <span id="cart-count">0</span></div>
+
+<div id="cart" class="cart">
+  <h2>Your Cart</h2>
+  <div id="cart-items"></div>
+  <button class="btn" onclick="checkout()">Checkout</button>
+</div>
+
+<div class="navbar">
+  <div class="logo-container">
+    <img src="logo.png" class="banner">
+  </div>
+  <div class="title">Leorix MC</div>
+
+  <div class="tabs">
+    <div class="tab" onclick="openTab('ranks')">Ranks</div>
+    <div class="tab" onclick="openTab('tags')">Tags</div>
+    <div class="tab" onclick="openTab('coins')">Coins</div>
+  </div>
+</div>
+
+<div class="about">
+  <h2>🌍 About Leorix MC</h2>
+  <p>Join Leorix MC for futuristic gameplay, powerful ranks, and a next-level Minecraft experience 🚀</p>
+  <div class="ip-box">play.leorixmc.fun</div>
+  <button class="copy-btn" onclick="copyIP()">Copy IP</button>
+</div>
+
+<div id="ranks" class="section active">
+  <h2>👑 Ranks</h2>
+  <div class="cards">
+    <div class="card"><h3>Prime</h3><div class="price">₹99</div><button class="btn" onclick="addToCart('Prime',99)">Add</button></div>
+    <div class="card"><h3>Mythic</h3><div class="price">₹199</div><button class="btn" onclick="addToCart('Mythic',199)">Add</button></div>
+    <div class="card"><h3>Leorix+</h3><div class="price">₹299</div><button class="btn" onclick="addToCart('Leorix+',299)">Add</button></div>
+  </div>
+</div>
+
+<div id="tags" class="section">
+  <h2>🏷️ Tags</h2>
+  <div class="cards">
+    <div class="card"><h3>Meow</h3><div class="price">₹29</div><button class="btn" onclick="addToCart('Meow',29)">Add</button></div>
+    <div class="card"><h3>Toy</h3><div class="price">₹39</div><button class="btn" onclick="addToCart('Toy',39)">Add</button></div>
+    <div class="card"><h3>Deadly</h3><div class="price">₹49</div><button class="btn" onclick="addToCart('Deadly',49)">Add</button></div>
+  </div>
+</div>
+
+<div id="coins" class="section">
+  <h2>🪙 Coins</h2>
+  <div class="cards">
+    <div class="card"><h3>100 Coins</h3><div class="price">₹50</div><button class="btn" onclick="addToCart('100 Coins',50)">Add</button></div>
+    <div class="card"><h3>500 Coins</h3><div class="price">₹200</div><button class="btn" onclick="addToCart('500 Coins',200)">Add</button></div>
+    <div class="card"><h3>1000 Coins</h3><div class="price">₹350</div><button class="btn" onclick="addToCart('1000 Coins',350)">Add</button></div>
+  </div>
+</div>
+
+<div class="payment">
+  <h2>💳 Payment Methods</h2>
+  <p>UPI • Paytm • PhonePe • Card</p>
+</div>
+
+<script>
+let cart=[];
+
+function addToCart(name,price){
+  cart.push({name,price});
+  updateCart();
+}
+
+function updateCart(){
+  let items=document.getElementById("cart-items");
+  let count=document.getElementById("cart-count");
+  items.innerHTML="";
+  count.innerText=cart.length;
+
+  cart.forEach((item,i)=>{
+    items.innerHTML+=`${item.name} - ₹${item.price} <button onclick="removeItem(${i})">❌</button><br>`;
+  });
+}
+
+function removeItem(i){
+  cart.splice(i,1);
+  updateCart();
+}
+
+function toggleCart(){
+  document.getElementById("cart").classList.toggle("active");
+}
+
+function checkout(){
+  alert("Connect Tebex here");
+}
+
+function openTab(tab){
+  document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+  document.getElementById(tab).classList.add('active');
+}
+
+function copyIP(){
+  navigator.clipboard.writeText("play.leorixmc.fun");
+  alert("IP Copied!");
+}
+
+document.addEventListener("mousemove",e=>{
+  let p=document.createElement("div");
+  p.className="particle";
+  document.body.appendChild(p);
+  p.style.left=e.pageX+"px";
+  p.style.top=e.pageY+"px";
+  setTimeout(()=>p.remove(),600);
+});
+</script>
+
+</body>
+</html>
